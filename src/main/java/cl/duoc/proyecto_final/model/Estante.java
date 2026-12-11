@@ -30,4 +30,19 @@ public class Estante extends  Encargo{
     public void setAlturaCm(double alturaCm) {
         this.alturaCm = alturaCm;
     }
+
+    @Override
+    public double calcularPresupuestoTotal() {
+        return 0;
+    }
+
+    @Override
+    public int obtenerMesesGarantia() {
+        return 0;
+    }
+
+    @Override
+    public String generarEtiquetaTaller() {
+        return "";
+    }
 }

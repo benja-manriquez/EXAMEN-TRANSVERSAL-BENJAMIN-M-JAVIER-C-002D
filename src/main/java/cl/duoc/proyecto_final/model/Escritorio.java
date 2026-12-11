@@ -2,7 +2,7 @@ package cl.duoc.proyecto_final.model;
 
 import java.time.LocalDate;
 
-public class Escritorio extends Encargo{
+public class Escritorio extends Encargo {
     private int cantidadCajones;
     private boolean tienePasacables;
 
@@ -30,4 +30,20 @@ public class Escritorio extends Encargo{
     public void setTienePasacables(boolean tienePasacables) {
         this.tienePasacables = tienePasacables;
     }
+
+    @Override
+    public double calcularPresupuestoTotal() {
+        return 0;
+    }
+
+    @Override
+    public int obtenerMesesGarantia() {
+        return 0;
+    }
+
+    @Override
+    public String generarEtiquetaTaller() {
+        return "";
+    }
 }
+

@@ -30,4 +30,20 @@ public class Mesa extends Encargo {
     public void setEsExtensible(boolean esExtensible) {
         this.esExtensible = esExtensible;
     }
+
+
+    @Override
+    public double calcularPresupuestoTotal() {
+        return 0;
+    }
+
+    @Override
+    public int obtenerMesesGarantia() {
+        return 0;
+    }
+
+    @Override
+    public String generarEtiquetaTaller() {
+        return "";
+    }
 }

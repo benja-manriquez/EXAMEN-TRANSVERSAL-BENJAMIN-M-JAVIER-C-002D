@@ -2,13 +2,14 @@ package cl.duoc.proyecto_final.model;
 
 import java.time.LocalDate;
 
-public abstract class Encargo  {
-    protected String codigo;
-    protected String tipoMadera;
-    protected double costoBaseMateriales;
-    protected LocalDate fechaEntregaComprometida;
-    protected String estado;
-    protected Cliente cliente;
+public abstract class Encargo implements Garantizable  {
+    private String codigo;
+    private String tipoMadera;
+    private double costoBaseMateriales;
+    private LocalDate fechaEntregaComprometida;
+    private String estado;
+    private Cliente cliente;
+
 
     public Encargo() {
     }
@@ -81,4 +82,13 @@ public abstract class Encargo  {
                 ", cliente=" + cliente +
                 '}';
     }
+
+    public double calcularRecargoMadera() {
+        if (tipoMadera != null && (tipoMadera.equalsIgnoreCase("Roble") || tipoMadera.equalsIgnoreCase("Raulí"))) {
+            return 15000;
+        }
+        return 0;
+    }
+
+    public abstract double calcularPresupuestoTotal();
 }
