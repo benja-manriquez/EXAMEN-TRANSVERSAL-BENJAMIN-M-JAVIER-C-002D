@@ -19,7 +19,10 @@ public class Cliente {
     }
 
     public void setRut(String rut) {
-        this.rut = rut;
+        if (rut == null || rut.trim().isEmpty()) {
+            throw new IllegalArgumentException("El RUT del cliente es obligatorio.");
+        }
+        this.rut = rut.trim();
     }
 
     public String getNombreCompleto() {
@@ -27,7 +30,10 @@ public class Cliente {
     }
 
     public void setNombreCompleto(String nombreCompleto) {
-        this.nombreCompleto = nombreCompleto;
+        if (nombreCompleto == null || nombreCompleto.trim().isEmpty()) {
+            throw new IllegalArgumentException("El nombre del cliente es obligatorio.");
+        }
+        this.nombreCompleto = nombreCompleto.trim();
     }
 
     public String getTelefono() {
@@ -35,6 +41,15 @@ public class Cliente {
     }
 
     public void setTelefono(String telefono) {
-        this.telefono = telefono;
+        if (telefono == null || telefono.trim().isEmpty()) {
+            throw new IllegalArgumentException("El teléfono del cliente es obligatorio.");
+        }
+        this.telefono = telefono.trim();
+    }
+
+    @Override
+    public String toString() {
+        return nombreCompleto + " (" + rut + ")";
     }
 }
+
