@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane prefHeight="600.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.proyecto_final.controller.HelloController">
+    <top>
+        <VBox spacing="10.0" style="-fx-background-color: #4E342E;" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+            </padding>
+            <children>
+                <Label fx:id="labelGestion" text="Carpintería Pájaros Locos - Gestión de Encargos" textFill="WHITE">
+                    <font>
+                        <Font name="System Bold" size="20.0" />
+                    </font>
+                </Label>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <TextField fx:id="textFieldBuscar" prefWidth="250.0" promptText="Buscar por código o RUT cliente..." />
+                        <Button fx:id="buttonBuscar" text="Buscar" />
+                        <Button fx:id="buttonLimpiar" text="Ver Todos" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="buttonAgregar" style="-fx-background-color: #2E7D32; -fx-text-fill: white; -fx-font-weight: bold;" text="+ Nuevo Encargo" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+            </padding>
+            <children>
+                <TableView fx:id="TableViewEncargos" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="tableColumnCodigo" prefWidth="90.0" text="Código" />
+                        <TableColumn fx:id="tableColumnMueble" prefWidth="105.0" text="Mueble" />
+                        <TableColumn fx:id="tableColumnClente" prefWidth="170.0" text="Cliente" />
+                        <TableColumn fx:id="tableColumnMadera" prefWidth="95.0" text="Madera" />
+                        <TableColumn fx:id="tableColumnEntrega" prefWidth="110.0" text="Entrega" />
+                        <TableColumn fx:id="tableColumnEstado" prefWidth="110.0" text="Estado" />
+                        <TableColumn fx:id="tableColumnGarantia" prefWidth="90.0" text="Garantía" />
+                        <TableColumn fx:id="tableColumnPrecioTotal" prefWidth="120.0" text="Total ($)" />
+                    </columns>
+                </TableView>
+            </children>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #EFEBE9;" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="12.0" left="20.0" right="20.0" top="12.0" />
+            </padding>
+            <children>
+                <Button fx:id="buttonAvanzarEstado" style="-fx-background-color: #1565C0; -fx-text-fill: white;" text="Avanzar Estado" />
+                <Button fx:id="buttonModificar" text="Modificar" />
+                <Button fx:id="buttonEliminar" style="-fx-background-color: #C62828; -fx-text-fill: white;" text="Eliminar" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="labelMensaje" text="Listo." textFill="#4E342E" />
+            </children>
+        </HBox>
+    </bottom>
+</BorderPane>
