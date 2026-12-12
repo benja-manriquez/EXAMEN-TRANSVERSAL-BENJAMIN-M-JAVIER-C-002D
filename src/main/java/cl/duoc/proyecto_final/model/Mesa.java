@@ -7,12 +7,36 @@ public class Mesa extends Encargo {
     private boolean esExtensible;
 
     public Mesa() {
+        super();
     }
 
     public Mesa(String codigo, String tipoMadera, double costoBaseMateriales, LocalDate fechaEntregaComprometida, String estado, Cliente cliente, int cantidadPuestos, boolean esExtensible) {
         super(codigo, tipoMadera, costoBaseMateriales, fechaEntregaComprometida, estado, cliente);
-        this.cantidadPuestos = cantidadPuestos;
+        setCantidadPuestos(cantidadPuestos);
         this.esExtensible = esExtensible;
+    }
+
+    @Override
+    public double calcularPresupuestoTotal() {
+        double total = getCostoBaseMateriales() + 25000.0 + (6000.0 * cantidadPuestos);
+        if (esExtensible == true) {
+            total = total + 12000.0;
+        }
+        total = total + calcularRecargoMadera();
+        return total;
+    }
+
+    @Override
+    public int obtenerMesesGarantia() {
+        if (esExtensible) {
+            return 18;
+        } else {
+            return 12;
+        }
+    }
+    @Override
+    public String generarEtiquetaTaller() {
+        return super.generarEtiquetaTaller() + " | Mesa (" + cantidadPuestos + " puestos)";
     }
 
     public int getCantidadPuestos() {
@@ -20,7 +44,11 @@ public class Mesa extends Encargo {
     }
 
     public void setCantidadPuestos(int cantidadPuestos) {
-        this.cantidadPuestos = cantidadPuestos;
+        if (cantidadPuestos >= 1 && cantidadPuestos <= 24) {
+            this.cantidadPuestos = cantidadPuestos;
+        } else {
+            throw new IllegalArgumentException("La cantidad de puestos de la mesa debe estar entre 1 y 24.");
+        }
     }
 
     public boolean isEsExtensible() {
@@ -29,21 +57,5 @@ public class Mesa extends Encargo {
 
     public void setEsExtensible(boolean esExtensible) {
         this.esExtensible = esExtensible;
-    }
-
-
-    @Override
-    public double calcularPresupuestoTotal() {
-        return 0;
-    }
-
-    @Override
-    public int obtenerMesesGarantia() {
-        return 0;
-    }
-
-    @Override
-    public String generarEtiquetaTaller() {
-        return "";
     }
 }

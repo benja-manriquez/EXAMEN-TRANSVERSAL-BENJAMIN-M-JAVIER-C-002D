@@ -2,7 +2,7 @@ package cl.duoc.proyecto_final.model;
 
 import java.time.LocalDate;
 
-public abstract class Encargo implements Garantizable  {
+public abstract class Encargo implements Garantizable {
     private String codigo;
     private String tipoMadera;
     private double costoBaseMateriales;
@@ -10,17 +10,16 @@ public abstract class Encargo implements Garantizable  {
     private String estado;
     private Cliente cliente;
 
-
     public Encargo() {
     }
 
     public Encargo(String codigo, String tipoMadera, double costoBaseMateriales, LocalDate fechaEntregaComprometida, String estado, Cliente cliente) {
-        this.codigo = codigo;
-        this.tipoMadera = tipoMadera;
-        this.costoBaseMateriales = costoBaseMateriales;
-        this.fechaEntregaComprometida = fechaEntregaComprometida;
-        this.estado = estado;
-        this.cliente = cliente;
+        setCodigo(codigo);
+        setTipoMadera(tipoMadera);
+        setCostoBaseMateriales(costoBaseMateriales);
+        setFechaEntregaComprometida(fechaEntregaComprometida);
+        setEstado(estado);
+        setCliente(cliente);
     }
 
     public String getCodigo() {
@@ -28,7 +27,10 @@ public abstract class Encargo implements Garantizable  {
     }
 
     public void setCodigo(String codigo) {
-        this.codigo = codigo;
+        if (codigo == null || codigo.trim().isEmpty()) {
+            throw new IllegalArgumentException("El código no puede estar vacío.");
+        }
+        this.codigo = codigo.trim();
     }
 
     public String getTipoMadera() {
@@ -36,7 +38,10 @@ public abstract class Encargo implements Garantizable  {
     }
 
     public void setTipoMadera(String tipoMadera) {
-        this.tipoMadera = tipoMadera;
+        if (tipoMadera == null || tipoMadera.trim().isEmpty()) {
+            throw new IllegalArgumentException("El tipo de madera no puede estar vacío.");
+        }
+        this.tipoMadera = tipoMadera.trim();
     }
 
     public double getCostoBaseMateriales() {
@@ -44,6 +49,9 @@ public abstract class Encargo implements Garantizable  {
     }
 
     public void setCostoBaseMateriales(double costoBaseMateriales) {
+        if (costoBaseMateriales <= 0) {
+            throw new IllegalArgumentException("El costo base debe ser mayor a 0.");
+        }
         this.costoBaseMateriales = costoBaseMateriales;
     }
 
@@ -52,6 +60,9 @@ public abstract class Encargo implements Garantizable  {
     }
 
     public void setFechaEntregaComprometida(LocalDate fechaEntregaComprometida) {
+        if (fechaEntregaComprometida == null) {
+            throw new IllegalArgumentException("La fecha de entrega no puede estar vacía.");
+        }
         this.fechaEntregaComprometida = fechaEntregaComprometida;
     }
 
@@ -60,7 +71,10 @@ public abstract class Encargo implements Garantizable  {
     }
 
     public void setEstado(String estado) {
-        this.estado = estado;
+        if (estado == null || estado.trim().isEmpty()) {
+            throw new IllegalArgumentException("El estado no puede estar vacío.");
+        }
+        this.estado = estado.trim();
     }
 
     public Cliente getCliente() {
@@ -68,8 +82,42 @@ public abstract class Encargo implements Garantizable  {
     }
 
     public void setCliente(Cliente cliente) {
+        if (cliente == null) {
+            throw new IllegalArgumentException("El cliente no puede estar vacío.");
+        }
         this.cliente = cliente;
     }
+
+    public boolean avanzarEstado() {
+        if ("En corte".equalsIgnoreCase(this.estado)) {
+            this.estado = "En armado";
+            return true;
+        } else if ("En armado".equalsIgnoreCase(this.estado)) {
+            this.estado = "Terminado";
+            return true;
+        }
+        return false;
+    }
+
+    public double calcularRecargoMadera() {
+        if (tipoMadera == null) {
+            return 0;
+        } else if (tipoMadera.equalsIgnoreCase("Roble")) {
+            return 15000;
+        } else if (tipoMadera.equalsIgnoreCase("Raulí")) {
+            return 15000;
+        } else {
+            return 0;
+        }
+    }
+
+    public abstract double calcularPresupuestoTotal();
+
+    @Override
+    public String generarEtiquetaTaller() {
+        return "[" + codigo + "] " + tipoMadera + " | Estado: " + estado + " | Entrega: " + fechaEntregaComprometida;
+    }
+
 
     @Override
     public String toString() {
@@ -82,13 +130,4 @@ public abstract class Encargo implements Garantizable  {
                 ", cliente=" + cliente +
                 '}';
     }
-
-    public double calcularRecargoMadera() {
-        if (tipoMadera != null && (tipoMadera.equalsIgnoreCase("Roble") || tipoMadera.equalsIgnoreCase("Raulí"))) {
-            return 15000;
-        }
-        return 0;
-    }
-
-    public abstract double calcularPresupuestoTotal();
 }
