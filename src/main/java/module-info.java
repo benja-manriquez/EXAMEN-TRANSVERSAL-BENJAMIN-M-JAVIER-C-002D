@@ -7,5 +7,7 @@ module cl.duoc.proyecto_final {
     requires org.kordamp.bootstrapfx.core;
 
     opens cl.duoc.proyecto_final to javafx.fxml;
+    opens cl.duoc.proyecto_final.Controller to javafx.fxml;
+    opens cl.duoc.proyecto_final.model to javafx.base;
     exports cl.duoc.proyecto_final;
 }

@@ -78,9 +78,6 @@
 
                 <Label fx:id="labelFechaEntrega" text="Fecha Entrega:" GridPane.rowIndex="4" />
                 <DatePicker fx:id="datePickerFechaEntrega" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-
-                <Label fx:id="labelEstadoInicial" text="Estado Inicial:" GridPane.rowIndex="5" />
-                <ComboBox fx:id="comboBoxEstadoInicial" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="5" />
             </children>
         </GridPane>
 
@@ -136,7 +133,7 @@
             </children>
         </VBox>
 
-        <Label fx:id="lblError" textFill="#C62828" wrapText="true" />
+        <Label fx:id="labelError" textFill="#C62828" wrapText="true" />
 
         <HBox alignment="CENTER_RIGHT" spacing="10.0">
             <children>
