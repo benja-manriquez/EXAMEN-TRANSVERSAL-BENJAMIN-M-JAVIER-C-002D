@@ -40,12 +40,12 @@
                     <columns>
                         <TableColumn fx:id="tableColumnCodigo" prefWidth="90.0" text="Código" />
                         <TableColumn fx:id="tableColumnMueble" prefWidth="105.0" text="Mueble" />
-                        <TableColumn fx:id="tableColumnCliente" prefWidth="170.0" text="Cliente" />
-                        <TableColumn fx:id="tableColumnMadera" prefWidth="95.0" text="Madera" />
-                        <TableColumn fx:id="tableColumnEntrega" prefWidth="110.0" text="Entrega" />
-                        <TableColumn fx:id="tableColumnEstado" prefWidth="110.0" text="Estado" />
-                        <TableColumn fx:id="tableColumnGarantia" prefWidth="90.0" text="Garantía" />
-                        <TableColumn fx:id="tableColumnPrecioTotal" prefWidth="120.0" text="Total ($)" />
+                        <TableColumn fx:id="tableColumnCliente" prefWidth="258.0" text="Cliente" />
+                        <TableColumn fx:id="tableColumnMadera" prefWidth="101.0" text="Madera" />
+                        <TableColumn fx:id="tableColumnEntrega" prefWidth="104.0" text="Entrega" />
+                        <TableColumn fx:id="tableColumnEstado" prefWidth="98.0" text="Estado" />
+                        <TableColumn fx:id="tableColumnGarantia" prefWidth="91.0" text="Garantía" />
+                        <TableColumn fx:id="tableColumnPrecioTotal" prefWidth="62.0" text="Total ($)" />
                     </columns>
                 </TableView>
             </children>

@@ -210,24 +210,28 @@ public class EncargoController {
         }
     }
 
-    public void cargarTabla(){
-        tableColumnCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
-        tableColumnMueble.setCellValueFactory(new PropertyValueFactory<>("mueble"));
-        tableColumnCliente.setCellValueFactory(new PropertyValueFactory<>("cliente"));
-        tableColumnMadera.setCellValueFactory(new PropertyValueFactory<>("madera"));
-        tableColumnEntrega.setCellValueFactory(new PropertyValueFactory<>("entrega"));
-        tableColumnEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
-        tableColumnGarantia.setCellValueFactory(new PropertyValueFactory<>("garantia"));
-        tableColumnPrecioTotal.setCellValueFactory(new PropertyValueFactory<>("precio"));
+    public void cargarTabla() throws SQLException {
+        try{
+            tableColumnCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
+            tableColumnMueble.setCellValueFactory(new PropertyValueFactory<>("tipoMueble"));
+            tableColumnCliente.setCellValueFactory(new PropertyValueFactory<>("cliente"));
+            tableColumnMadera.setCellValueFactory(new PropertyValueFactory<>("tipoMadera"));
+            tableColumnEntrega.setCellValueFactory(new PropertyValueFactory<>("fechaEntregaComprometida"));
+            tableColumnEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
+            tableColumnGarantia.setCellValueFactory(new PropertyValueFactory<>("mesesGarantia"));
+            tableColumnPrecioTotal.setCellValueFactory(new PropertyValueFactory<>("precioTotal"));
 
-        ObservableList<Encargo> data = FXCollections.observableArrayList();
-        TableViewEncargos.setItems(null);
+            ObservableList<Encargo> data = FXCollections.observableArrayList(new EncargoRepository().obtenerEncargos());
+            TableViewEncargos.setItems(data);
+        }catch (Exception ex){
+            System.err.println(ex.getMessage());
+        }
     }
 
     ArrayList<Encargo> encargos = new ArrayList<>();
 
     @FXML
-    public void initialize() {
+    public void initialize() throws SQLException {
         if (TableViewEncargos != null) {
             cargarTabla();
         }
@@ -283,12 +287,12 @@ public class EncargoController {
         alerta.show();
     }
 
-    public void limpiarBusqueda() {
+    public void limpiarBusqueda() throws SQLException {
         textFieldBuscar.clear();
         verTodos();
     }
 
-    public void verTodos() {
+    public void verTodos() throws SQLException {
         limpiarBusqueda();
         cargarTabla();
         labelMensaje.setText("Mostrando todos los encargos.");
@@ -444,7 +448,7 @@ public class EncargoController {
         }
     }
 
-    public void avanzarEstado() {
+    public void avanzarEstado() throws SQLException {
         Encargo seleccionado = TableViewEncargos.getSelectionModel().getSelectedItem();
         if (seleccionado == null) {
             labelMensaje.setText("Seleccione un encargo.");

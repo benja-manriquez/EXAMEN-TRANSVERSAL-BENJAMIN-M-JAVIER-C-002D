@@ -26,4 +26,20 @@ CREATE TABLE Encargo (
  FOREIGN KEY (cliente_rut) REFERENCES Cliente(rut)
 ) ;
 
-CREATE USER
+INSERT INTO Cliente (rut, nombre_completo, telefono) VALUES
+('16.482.910-4', 'Camila Andrea Soto Rojas', '+56 9 7412 8831'),
+('14.219.605-K', 'Rodrigo Esteban Pérez Díaz', '+56 9 8523 1904'),
+('18.903.412-7', 'Valentina Ignacia Morales Vera', '+56 9 6391 4472'),
+('12.754.831-2', 'Jorge Antonio Muñoz Araya', '+56 9 9184 5520'),
+('19.341.728-9', 'Fernanda Belén Contreras Silva', '+56 9 5870 2319');
+
+INSERT INTO Encargo (codigo,tipo_mueble,tipo_madera,costo_base_materiales,fecha_entrega_comprometida,
+    estado,cliente_rut,cantidad_puestos,es_extensible,cantidad_repisas,altura_cm,
+    cantidad_cajones,tiene_pasacables)
+VALUES
+('ENC-001', 'Mesa', 'Roble', 85000.00, '2026-12-22', 'En corte', '16.482.910-4', 6, TRUE, NULL, NULL, NULL, NULL),
+('ENC-002', 'Estante', 'Raulí', 62000.50, '2026-12-28', 'En armado', '14.219.605-K', NULL, NULL, 5, 185.00, NULL, NULL),
+('ENC-003', 'Escritorio', 'Coigüe', 94500.00, '2027-01-05', 'Terminado', '18.903.412-7', NULL, NULL, NULL, NULL, 3, TRUE),
+('ENC-004', 'Mesa', 'Lenga', 54000.00, '2027-01-10', 'En corte', '12.754.831-2', 4, FALSE, NULL, NULL, NULL, NULL),
+('ENC-005', 'Estante', 'Pino', 38900.00, '2027-01-14', 'En armado', '19.341.728-9', NULL, NULL, 4, 150.50, NULL, NULL),
+('ENC-006', 'Escritorio', 'Roble', 112000.00, '2027-01-20', 'Terminado', '16.482.910-4', NULL, NULL, NULL, NULL, 2, FALSE);
