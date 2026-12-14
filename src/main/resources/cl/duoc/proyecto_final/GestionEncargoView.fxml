@@ -60,7 +60,7 @@
             <children>
                 <Button fx:id="buttonAvanzarEstado" style="-fx-background-color: #1565C0; -fx-text-fill: white;" text="Avanzar Estado" />
                 <Button fx:id="buttonModificar" text="Modificar" />
-                <Button fx:id="buttonEliminar" style="-fx-background-color: #C62828; -fx-text-fill: white;" text="Eliminar" />
+                <Button fx:id="buttonEliminar" onAction="#eliminarEncargo" style="-fx-background-color: #C62828; -fx-text-fill: white;" text="Eliminar" />
                 <Region HBox.hgrow="ALWAYS" />
                 <Label fx:id="labelMensaje" text="Listo." textFill="#4E342E" />
             </children>

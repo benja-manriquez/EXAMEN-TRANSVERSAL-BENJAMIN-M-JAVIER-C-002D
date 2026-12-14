@@ -164,11 +164,24 @@ public class EncargoController {
 
     @FXML
     public void initialize() {
-        if (buttonAgregar != null) {
-            buttonAgregar.setOnAction(evento -> abrirVentanaNuevoEncargo());
-        }
         if (TableViewEncargos != null) {
             cargarTabla();
+        }
+        if (buttonAgregar != null) {
+            buttonAgregar.setOnAction(evento -> {
+                try {
+                    FXMLLoader loader = new FXMLLoader(App.class.getResource("EncargoView.fxml"));
+                    Parent root = loader.load();
+                    Stage ventana = new Stage();
+                    ventana.setTitle("Nuevo Encargo - Carpintería Los Pájaros Locos");
+                    ventana.setScene(new Scene(root));
+                    ventana.show();
+                } catch (IOException e) {
+                    if (labelMensaje != null) {
+                        labelMensaje.setText("Error al abrir el formulario: " + e.getMessage());
+                    }
+                }
+            });
         }
         if (comboBoxTipoMueble != null) {
             comboBoxTipoMueble.getItems().addAll("Mesa", "Estante", "Escritorio");
@@ -259,4 +272,25 @@ public class EncargoController {
             labelError.setText(e.getMessage());
         }
     }
+
+    @FXML
+    public void eliminarEncargo() {
+        Encargo seleccionado = TableViewEncargos.getSelectionModel().getSelectedItem();
+
+        if (seleccionado == null) {
+            if (labelMensaje != null) {
+                labelMensaje.setText("Selecciona un encargo de la tabla para eliminar.");
+            }
+            return;
+        }
+
+        encargos.remove(seleccionado);
+        TableViewEncargos.refresh();
+
+        if (labelMensaje != null) {
+            labelMensaje.setText("Encargo eliminado: " + seleccionado.getCodigo());
+        }
+    }
+
+
 }
