@@ -183,6 +183,22 @@ public class EncargoController {
                 }
             });
         }
+        if (buttonLimpiar != null) {
+            buttonLimpiar.setOnAction(evento -> verTodos());
+        }
+        if (buttonAvanzarEstado != null) {
+            buttonAvanzarEstado.setOnAction(evento -> avanzarEstado());
+        }
+        if (buttonModificar != null) {
+            buttonModificar.setOnAction(evento -> modificarEncargo());
+        }
+        if (buttonEliminar != null) {
+            buttonEliminar.setOnAction(evento -> eliminarEncargo());
+        }
+        if (buttonGuardarEncargo != null) {
+            buttonGuardarEncargo.setOnAction(evento -> agregarEncargo());
+        }
+
         if (comboBoxTipoMueble != null) {
             comboBoxTipoMueble.getItems().addAll("Mesa", "Estante", "Escritorio");
             comboBoxTipoMadera.getItems().addAll("Pino", "Roble", "Raulí", "Melamina");
@@ -223,6 +239,7 @@ public class EncargoController {
                         labelAltura.setDisable(true);
                         textFieldAltura.setDisable(true);
                     }
+
                 }
             });
         }
@@ -292,5 +309,42 @@ public class EncargoController {
         }
     }
 
+    public void limpiarBusqueda() {
+        textFieldBuscar.clear();
+        verTodos();
+    }
+
+    public void verTodos() {
+        limpiarBusqueda();
+        cargarTabla();
+        labelMensaje.setText("Mostrando todos los encargos.");
+    }
+
+
+    public void avanzarEstado() {
+        Encargo seleccionado = TableViewEncargos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            labelMensaje.setText("Seleccione un encargo.");
+            return;
+        }
+        if (seleccionado.avanzarEstado()) {
+            cargarTabla();
+            labelMensaje.setText("Estado actualizado a: " + seleccionado.getEstado());
+        } else {
+            labelMensaje.setText("El encargo ya está Terminado.");
+        }
+    }
+    public void modificarEncargo() {
+        Encargo encargoModificar = null;
+        Encargo seleccionado = TableViewEncargos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            labelMensaje.setText("Seleccione un encargo para modificar.");
+            return;
+        }else {
+            seleccionado = encargoModificar ;
+            abrirVentanaNuevoEncargo();
+        }
+
+    }
 
 }

@@ -5,6 +5,7 @@ module cl.duoc.proyecto_final {
     requires org.controlsfx.controls;
     requires com.dlsc.formsfx;
     requires org.kordamp.bootstrapfx.core;
+    requires java.sql;
 
     opens cl.duoc.proyecto_final to javafx.fxml;
     opens cl.duoc.proyecto_final.Controller to javafx.fxml;
