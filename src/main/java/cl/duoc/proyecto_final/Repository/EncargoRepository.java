@@ -14,8 +14,10 @@ import cl.duoc.proyecto_final.utils.Conexion;
 
 public class EncargoRepository {
     private Connection coneLocal;
+
     public EncargoRepository() {
     }
+
     public boolean agregarEncargo(Encargo encargo) throws SQLException {
         boolean resp = false;
         try {

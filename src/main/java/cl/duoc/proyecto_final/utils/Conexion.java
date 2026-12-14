@@ -3,12 +3,12 @@ package cl.duoc.proyecto_final.utils;
 import java.sql.Connection;
 import java.sql.DriverManager;
 
-class Conexion {
+public class Conexion {
     private Connection cone;
 
     public Conexion() {
         try {
-            String url = "jdbc:mysql://localhost:3306/PAJAROS_LOCOS";
+            String url = "jdbc:mysql://localhost:3306/pajaros_locos";
             String user = "root";
             String pass = "";
             cone = DriverManager.getConnection(url,user,pass);

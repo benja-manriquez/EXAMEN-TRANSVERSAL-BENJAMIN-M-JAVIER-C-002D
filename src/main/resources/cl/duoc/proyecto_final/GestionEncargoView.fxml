@@ -21,9 +21,9 @@
                     <children>
                         <TextField fx:id="textFieldBuscar" prefWidth="250.0" promptText="Buscar por código o RUT cliente..." />
                         <Button fx:id="buttonBuscar" text="Buscar" />
-                        <Button fx:id="buttonLimpiar" text="Ver Todos" />
+                        <Button fx:id="buttonLimpiar" onAction="#limpiarBusqueda" text="Ver Todos" />
                         <Region HBox.hgrow="ALWAYS" />
-                        <Button fx:id="buttonAgregar" style="-fx-background-color: #2E7D32; -fx-text-fill: white; -fx-font-weight: bold;" text="+ Nuevo Encargo" />
+                        <Button fx:id="buttonAgregar" onAction="#abrirVentanaNuevoEncargo" style="-fx-background-color: #2E7D32; -fx-text-fill: white; -fx-font-weight: bold;" text="+ Nuevo Encargo" />
                     </children>
                 </HBox>
             </children>
@@ -58,8 +58,8 @@
                 <Insets bottom="12.0" left="20.0" right="20.0" top="12.0" />
             </padding>
             <children>
-                <Button fx:id="buttonAvanzarEstado" style="-fx-background-color: #1565C0; -fx-text-fill: white;" text="Avanzar Estado" />
-                <Button fx:id="buttonModificar" text="Modificar" />
+                <Button fx:id="buttonAvanzarEstado" onAction="#avanzarEstado" style="-fx-background-color: #1565C0; -fx-text-fill: white;" text="Avanzar Estado" />
+                <Button fx:id="buttonModificar" onAction="#modificarEncargo" text="Modificar" />
                 <Button fx:id="buttonEliminar" onAction="#eliminarEncargo" style="-fx-background-color: #C62828; -fx-text-fill: white;" text="Eliminar" />
                 <Region HBox.hgrow="ALWAYS" />
                 <Label fx:id="labelMensaje" text="Listo." textFill="#4E342E" />

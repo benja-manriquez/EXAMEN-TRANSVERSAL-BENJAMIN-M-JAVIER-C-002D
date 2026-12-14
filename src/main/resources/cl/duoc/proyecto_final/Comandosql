@@ -3,18 +3,18 @@ CREATE DATABASE IF NOT EXISTS PAJAROS_LOCOS;
 USE PAJAROS_LOCOS;
 
 CREATE TABLE Cliente (
- rut VARCHAR(15) PRIMARY KEY,
+ rut VARCHAR(15) PRIMARY KEY NOT NULL,
  nombre_completo VARCHAR(100) NOT NULL,
  telefono VARCHAR(20) NOT NULL
 );
 
 CREATE TABLE Encargo (
  codigo VARCHAR(8) PRIMARY KEY,
- tipo_mueble NOT NULL,
- tipo_madera NOT NULL,
+ tipo_mueble VARCHAR(50) NOT NULL,
+ tipo_madera VARCHAR(50) NOT NULL,
  costo_base_materiales DECIMAL(10, 2) NOT NULL,
  fecha_entrega_comprometida DATE NOT NULL,
- estado NOT NULL,
+ estado VARCHAR(40) NOT NULL,
  cliente_rut VARCHAR(15) NOT NULL,
  cantidad_puestos INT NULL,
  es_extensible BOOLEAN NULL,
@@ -25,3 +25,5 @@ CREATE TABLE Encargo (
  CONSTRAINT fk_encargo_cliente
  FOREIGN KEY (cliente_rut) REFERENCES Cliente(rut)
 ) ;
+
+CREATE USER

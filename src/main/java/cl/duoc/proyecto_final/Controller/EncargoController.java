@@ -1,6 +1,7 @@
 package cl.duoc.proyecto_final.Controller;
 
 import cl.duoc.proyecto_final.App;
+import cl.duoc.proyecto_final.Repository.EncargoRepository;
 import cl.duoc.proyecto_final.model.*;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -15,6 +16,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
@@ -167,38 +169,6 @@ public class EncargoController {
         if (TableViewEncargos != null) {
             cargarTabla();
         }
-        if (buttonAgregar != null) {
-            buttonAgregar.setOnAction(evento -> {
-                try {
-                    FXMLLoader loader = new FXMLLoader(App.class.getResource("EncargoView.fxml"));
-                    Parent root = loader.load();
-                    Stage ventana = new Stage();
-                    ventana.setTitle("Nuevo Encargo - Carpintería Los Pájaros Locos");
-                    ventana.setScene(new Scene(root));
-                    ventana.show();
-                } catch (IOException e) {
-                    if (labelMensaje != null) {
-                        labelMensaje.setText("Error al abrir el formulario: " + e.getMessage());
-                    }
-                }
-            });
-        }
-        if (buttonLimpiar != null) {
-            buttonLimpiar.setOnAction(evento -> verTodos());
-        }
-        if (buttonAvanzarEstado != null) {
-            buttonAvanzarEstado.setOnAction(evento -> avanzarEstado());
-        }
-        if (buttonModificar != null) {
-            buttonModificar.setOnAction(evento -> modificarEncargo());
-        }
-        if (buttonEliminar != null) {
-            buttonEliminar.setOnAction(evento -> eliminarEncargo());
-        }
-        if (buttonGuardarEncargo != null) {
-            buttonGuardarEncargo.setOnAction(evento -> agregarEncargo());
-        }
-
         if (comboBoxTipoMueble != null) {
             comboBoxTipoMueble.getItems().addAll("Mesa", "Estante", "Escritorio");
             comboBoxTipoMadera.getItems().addAll("Pino", "Roble", "Raulí", "Melamina");
@@ -246,7 +216,7 @@ public class EncargoController {
     }
 
     @FXML
-    public void agregarEncargo() {
+    public void agregarEncargo() throws SQLException {
         try {
             String rut = textFieldRUT.getText();
             String nombre = textFieldNombre.getText();
@@ -279,10 +249,12 @@ public class EncargoController {
                 labelError.setText("Debe seleccionar un tipo de mueble.");
                 return;
             }
-            encargos.add(nuevoEncargo);
-            labelError.setText("");
-            Stage stage = (Stage) buttonGuardarEncargo.getScene().getWindow();
-            stage.close();
+            boolean resp = new EncargoRepository().agregarEncargo(nuevoEncargo);
+            if(resp) {
+                verTodos();
+                cargarTabla();
+            }else{
+            }
         } catch (NumberFormatException e) {
             labelError.setText("Ingrese valores numéricos válidos.");
         } catch (IllegalArgumentException e) {
