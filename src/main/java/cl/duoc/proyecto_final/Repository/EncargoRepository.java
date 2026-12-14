@@ -10,7 +10,12 @@ import cl.duoc.proyecto_final.model.Estante;
 import cl.duoc.proyecto_final.model.Cliente;
 import cl.duoc.proyecto_final.model.Mesa;
 import java.sql.*;
+import java.time.LocalDate;
+import java.util.ArrayList;
+
 import cl.duoc.proyecto_final.utils.Conexion;
+
+import javax.imageio.plugins.jpeg.JPEGImageReadParam;
 
 public class EncargoRepository {
     private Connection coneLocal;
@@ -24,13 +29,13 @@ public class EncargoRepository {
             coneLocal = new Conexion().getCone();
             //IGNORE: permite que el mismo cliente haga varios pedidos , como es primary key  si no tiene el ignore  , se rompe  y no deja al mismo
             //cliente registrar varios encargos
-            String sqlCliente = "INSERT IGNORE INTO Cliente VALUES(?,?,?)";
+            String sqlCliente = "INSERT IGNORE INTO cliente VALUES(?,?,?)";
             PreparedStatement psCliente = coneLocal.prepareStatement(sqlCliente);
             psCliente.setString(1,encargo.getCliente().getRut());
             psCliente.setString(2,encargo.getCliente().getNombreCompleto());
             psCliente.setString(3,encargo.getCliente().getTelefono());
             psCliente.executeUpdate();
-            String sql="INSERT INTO Encargo VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)";
+            String sql="INSERT INTO encargo VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)";
             PreparedStatement ps = coneLocal.prepareStatement(sql);
             ps.setString(1,encargo.getCodigo());
             ps.setString(3,encargo.getTipoMadera());
@@ -79,13 +84,13 @@ public class EncargoRepository {
         boolean resp = false;
         try {
             coneLocal = new Conexion().getCone();
-            String sqlCliente = "UPDATE Cliente SET nombre_completo = ?, telefono = ? WHERE rut = ?";
+            String sqlCliente = "UPDATE cliente SET nombre_completo = ?, telefono = ? WHERE rut = ?";
             PreparedStatement psCliente = coneLocal.prepareStatement(sqlCliente);
             psCliente.setString(1,encargo.getCliente().getNombreCompleto());
             psCliente.setString(2,encargo.getCliente().getTelefono());
             psCliente.setString(3,encargo.getCliente().getRut());
             psCliente.executeUpdate();
-            String sql = "UPDATE Encargo SET tipo_mueble = ?, tipo_madera = ?, costo_base_materiales = ?,fecha_entrega_comprometida = ?, estado = ?, cliente_rut = ?,cantidad_puestos = ?, es_extensible = ?, cantidad_repisas = ?,altura_cm = ?, cantidad_cajones = ?, tiene_pasacables = ? " +
+            String sql = "UPDATE encargo SET tipo_mueble = ?, tipo_madera = ?, costo_base_materiales = ?,fecha_entrega_comprometida = ?, estado = ?, cliente_rut = ?,cantidad_puestos = ?, es_extensible = ?, cantidad_repisas = ?,altura_cm = ?, cantidad_cajones = ?, tiene_pasacables = ? " +
                     "WHERE codigo = ?";
             PreparedStatement ps = coneLocal.prepareStatement(sql);
             ps.setString(2, encargo.getTipoMadera());
@@ -135,7 +140,7 @@ public class EncargoRepository {
         boolean resp = false;
         try {
             coneLocal = new Conexion().getCone();
-            String sql = "DELETE FROM Encargo WHERE codigo = ?";
+            String sql = "DELETE FROM encargo WHERE codigo = ?";
             PreparedStatement ps = coneLocal.prepareStatement(sql);
             ps.setString(1, codigo);
             int i=ps.executeUpdate();
@@ -148,5 +153,82 @@ public class EncargoRepository {
             coneLocal.close();
         }
         return resp;
+    }
+
+    public ArrayList<Encargo> obtenerEncargos() throws SQLException {
+        ArrayList<Encargo> encargos = new ArrayList<>();
+        try{
+            coneLocal = new Conexion().getCone();
+            String sql = "SELECT * FROM encargo";
+            PreparedStatement ps = coneLocal.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                Encargo e;
+                String codigo = rs.getString(1);
+                String tipoMadera = rs.getString(3);
+                double costoBaseMateriales = rs.getDouble(4);
+                LocalDate fechaEntregaComprometida = rs.getDate(String.valueOf(5)).toLocalDate();
+                String estado = rs.getString(6);
+                String tipoMueble = rs.getString(2);
+                if(tipoMueble.equals("Mesa")){
+                    int cantidadPuestos = rs.getInt(11);
+                    boolean esExtensible = rs.getBoolean(12);
+                    e = new Mesa(codigo,tipoMadera,tipoMueble,costoBaseMateriales,fechaEntregaComprometida,estado,,cantidadPuestos,esExtensible);
+                }
+            }
+
+        }catch (Exception ex){
+            System.err.println(ex.getMessage());
+        }
+    }
+
+    public Encargo buscarEncargoPorCodigo(String codigoBuscar) throws SQLException{
+        Encargo encargo = null;
+        try{
+            coneLocal = new Conexion().getCone();
+            String sqlEncargo = "SELECT * FROM encargo WHERE codigo = ?";
+            PreparedStatement psEncargo = coneLocal.prepareStatement(sqlEncargo);
+            psEncargo.setString(1, codigoBuscar);
+            ResultSet rsEncargo = psEncargo.executeQuery();
+            if (rsEncargo.next()) {
+                String codigo = rsEncargo.getString(1);
+                String tipoMadera = rsEncargo.getString(3);
+                double costoBaseMateriales = rsEncargo.getDouble(4);
+                LocalDate fechaEntregaComprometida = rsEncargo.getDate(String.valueOf(5)).toLocalDate();
+                String estado = rsEncargo.getString(6);
+                String rutCliente = rsEncargo.getString(7);
+
+                Cliente cliente = null;
+                String sqlCliente = "SELECT * FROM cliente WHERE codigo = ?";
+                PreparedStatement psCliente = coneLocal.prepareStatement(sqlCliente);
+                psCliente.setString(1, codigoBuscar);
+                ResultSet rsCliente = psCliente.executeQuery();
+
+                if (rsCliente.next()) {
+                    cliente = new Cliente(
+                            rsCliente.getString(1),
+                            rsCliente.getString(2),
+                            rsCliente.getString(3)
+                    );
+                }
+            }
+            String tipoMueble = rsEncargo.getString(2);
+            if(tipoMueble.equals("Mesa")) {
+                int cantidadPuestos = rsEncargo.getInt(8);
+                boolean esExtensible = rsEncargo.getBoolean(9);
+                encargo = new Mesa(codigo,)
+            }else if(tipoMueble.equals("Estante")) {
+                int cantidadPuestos = rsEncargo.getInt(10);
+                boolean esExtensible = rsEncargo.getBoolean(11);
+            }else if(tipoMueble.equals("Escritorio")) {
+                int cantidadPuestos = rsEncargo.getInt(12);
+                boolean esExtensible = rsEncargo.getBoolean(13);
+            }
+        }catch (Exception ex){
+            System.err.println(ex.getMessage());
+        }finally {
+            coneLocal.close();
+        }
+        return encargo;
     }
 }

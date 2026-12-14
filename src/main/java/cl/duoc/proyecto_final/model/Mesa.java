@@ -16,6 +16,9 @@ public class Mesa extends Encargo {
         this.esExtensible = esExtensible;
     }
 
+    public Mesa(String codigo, String tipoMadera, String tipoMueble, double costoBaseMateriales, LocalDate fechaEntregaComprometida, String estado, String clienteRut, String nombreCompleto, String telefono) {
+    }
+
     @Override
     public double calcularPresupuestoTotal() {
         double total = getCostoBaseMateriales() + 25000.0 + (6000.0 * cantidadPuestos);

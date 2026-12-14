@@ -137,6 +137,7 @@
 
         <HBox alignment="CENTER_RIGHT" spacing="10.0">
             <children>
+            <Button fx:id="buttonModificarEncargo" mnemonicParsing="false" onAction="#modificarEncargo" text="Modificar Encargo" />
                 <Button fx:id="buttonGuardarEncargo" onAction="#agregarEncargo" style="-fx-background-color: #2E7D32; -fx-text-fill: white; -fx-font-weight: bold;" text="Guardar Encargo" />
             </children>
         </HBox>
