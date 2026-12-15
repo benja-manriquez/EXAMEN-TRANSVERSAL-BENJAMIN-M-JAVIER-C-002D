@@ -47,7 +47,7 @@ public class Mesa extends Encargo {
     }
 
     public void setCantidadPuestos(int cantidadPuestos) {
-        if (cantidadPuestos >= 1 && cantidadPuestos <= 24) {
+        if (cantidadPuestos >= 1 && cantidadPuestos <= 10) {
             this.cantidadPuestos = cantidadPuestos;
         } else {
             throw new IllegalArgumentException("La cantidad de puestos de la mesa debe estar entre 1 y 24.");

@@ -30,7 +30,24 @@ public abstract class Encargo implements Garantizable {
         if (codigo == null || codigo.trim().isEmpty()) {
             throw new IllegalArgumentException("El código no puede estar vacío.");
         }
-        this.codigo = codigo.trim();
+        String limpio = codigo.trim().toUpperCase();
+
+        if (!limpio.startsWith("ENC-")) {
+            throw new IllegalArgumentException("El código debe comenzar con ENC- (ejemplo: ENC-001).");
+        }
+
+        String numeros = limpio.substring(4); // lo que va después de "ENC-"
+
+        try {
+            int numero = Integer.parseInt(numeros);
+            if (numero <= 0) {
+                throw new IllegalArgumentException("El número del código debe ser mayor a 0 (ejemplo: ENC-001).");
+            }
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Después de ENC- solo puede haber números (ejemplo: ENC-001).");
+        }
+
+        this.codigo = limpio;
     }
 
     public String getTipoMadera() {
@@ -129,5 +146,25 @@ public abstract class Encargo implements Garantizable {
                 ", estado='" + estado + '\'' +
                 ", cliente=" + cliente +
                 '}';
+    }
+
+    public String getTipoMueble() {
+        if (this instanceof Mesa) {
+            return "Mesa";
+        } else if (this instanceof Estante) {
+            return "Estante";
+        } else if (this instanceof Escritorio) {
+            return "Escritorio";
+        } else {
+            return "";
+        }
+    }
+
+    public int getMesesGarantia() {
+        return obtenerMesesGarantia();
+    }
+
+    public double getPrecioTotal() {
+        return calcularPresupuestoTotal();
     }
 }

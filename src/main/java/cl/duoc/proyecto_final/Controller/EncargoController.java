@@ -293,7 +293,6 @@ public class EncargoController {
     }
 
     public void verTodos() throws SQLException {
-        limpiarBusqueda();
         cargarTabla();
         labelMensaje.setText("Mostrando todos los encargos.");
     }
@@ -362,28 +361,25 @@ public class EncargoController {
     @FXML
     public void eliminarEncargo() throws SQLException {
         try{
-            if(textFieldCodigoEnc.getText().isBlank()){
-                labelMensaje.setText("Ingrese el codigo del encargo");
-                return;
-            }
-            String codigo = TableViewEncargos.getSelectionModel().getSelectedItem().getCodigo();
-            if(codigo == null){
-                labelMensaje.setText("Codigo invalido");
-                return;
-            }
-            boolean resp = new EncargoRepository().eliminarEncargo(codigo);
-            if(resp){
-                mostrarMensaje("ENCARGO ELIMINADO");
-                cargarTabla();
-            }else{
-                mostrarMensaje("ENCARGO NO EXISTE");
-            }
-        }catch(Exception ex){
+           Encargo seleccionado = TableViewEncargos.getSelectionModel().getSelectedItem();
+           if(seleccionado == null){
+               labelMensaje.setText("Seleccione un encargo para eliminar");
+               return;
+           }
+           boolean resp = new EncargoRepository().eliminarEncargo(seleccionado.getCodigo());
+           if(resp){
+               mostrarMensaje("ENCARGO ELIMINADO");
+               cargarTabla();
+           }else{
+               mostrarMensaje("ENCARGO NO ELIMINADO");
+           }
+        }catch (Exception ex){
             labelMensaje.setText(ex.getMessage());
         }
     }
 
-    @FXML protected void modificarEncargo() {
+    @FXML
+    public void modificarEncargo() {
         try {
             if (textFieldCodigoEnc.getText().trim().isEmpty() || comboBoxTipoMueble.getValue() == null || comboBoxTipoMadera.getValue() == null || textFieldCostoBase.getText().trim().isEmpty()) {
                 labelMensaje.setText("Seleccione un encargo y complete los campos");
@@ -448,17 +444,56 @@ public class EncargoController {
         }
     }
 
-    public void avanzarEstado() throws SQLException {
-        Encargo seleccionado = TableViewEncargos.getSelectionModel().getSelectedItem();
-        if (seleccionado == null) {
-            labelMensaje.setText("Seleccione un encargo.");
-            return;
+    @FXML
+    public void buscarEncargo() {
+        try {
+            String codigo = textFieldBuscar.getText().trim();
+            if (codigo.isEmpty()) {
+                cargarTabla();
+                labelMensaje.setText("Mostrando todos los encargos.");
+                return;
+            }
+            Encargo encontrado = new EncargoRepository().buscarEncargoPorCodigo(codigo);
+            ArrayList<Encargo> lista = new ArrayList<>();
+
+            if (encontrado != null) {
+                lista.add(encontrado);
+                labelMensaje.setText("Encargo encontrado.");
+            } else {
+                labelMensaje.setText("No se encontró un encargo con ese código.");
+            }
+            ObservableList<Encargo> data = FXCollections.observableArrayList(lista);
+            TableViewEncargos.setItems(data);
+        } catch (Exception ex) {
+            labelMensaje.setText(ex.getMessage());
         }
-        if (seleccionado.avanzarEstado()) {
-            cargarTabla();
-            labelMensaje.setText("Estado actualizado a: " + seleccionado.getEstado());
-        } else {
-            labelMensaje.setText("El encargo ya está Terminado.");
+    }
+
+    @FXML
+    public void avanzarEstado() {
+        try {
+            Encargo seleccionado = TableViewEncargos.getSelectionModel().getSelectedItem();
+            if (seleccionado == null) {
+                labelMensaje.setText("Seleccione un encargo de la tabla.");
+                return;
+            }
+
+            if (seleccionado.avanzarEstado()) {
+                boolean actualizado = new EncargoRepository().actualizarEstado(
+                        seleccionado.getCodigo(),
+                        seleccionado.getEstado()
+                );
+                if (actualizado) {
+                    cargarTabla();
+                    labelMensaje.setText("Estado actualizado a: " + seleccionado.getEstado());
+                } else {
+                    labelMensaje.setText("No se pudo actualizar el estado en la base de datos.");
+                }
+            } else {
+                labelMensaje.setText("El encargo ya está Terminado.");
+            }
+        } catch (Exception ex) {
+            labelMensaje.setText(ex.getMessage());
         }
     }
 

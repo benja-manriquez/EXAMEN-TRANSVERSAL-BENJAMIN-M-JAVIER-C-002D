@@ -20,8 +20,8 @@
                 <HBox alignment="CENTER_LEFT" spacing="10.0">
                     <children>
                         <TextField fx:id="textFieldBuscar" prefWidth="250.0" promptText="Buscar por código o RUT cliente..." />
-                        <Button fx:id="buttonBuscar" text="Buscar" />
-                        <Button fx:id="buttonLimpiar" onAction="#limpiarBusqueda" text="Ver Todos" />
+                        <Button fx:id="buttonBuscar" onAction="#buscarEncargo" text="Buscar" />
+                        <Button fx:id="buttonLimpiar" onAction="#verTodos" text="Ver Todos" />
                         <Region HBox.hgrow="ALWAYS" />
                         <Button fx:id="buttonAgregar" onAction="#abrirVentanaNuevoEncargo" style="-fx-background-color: #2E7D32; -fx-text-fill: white; -fx-font-weight: bold;" text="+ Nuevo Encargo" />
                     </children>

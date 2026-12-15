@@ -95,7 +95,7 @@
                 <HBox alignment="CENTER_LEFT" spacing="10.0">
                     <children>
                         <Label fx:id="labelCantidadPuestos" prefWidth="150.0" text="Cantidad de Puestos:" />
-                        <TextField fx:id="textFieldCantidadPuestos" promptText="1 a 24" HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="textFieldCantidadPuestos" promptText="1 a 10" HBox.hgrow="ALWAYS" />
                     </children>
                 </HBox>
                 <CheckBox fx:id="checkBoxEsExtensible" text="¿Es mesa extensible? (+$12.000 y 18 meses de garantía)" />

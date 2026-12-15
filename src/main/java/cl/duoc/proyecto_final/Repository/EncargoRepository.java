@@ -274,4 +274,27 @@ public class EncargoRepository {
         }
         return encargo;
     }
+
+    public boolean actualizarEstado(String codigo, String nuevoEstado) throws SQLException {
+        boolean actualizado = false;
+        try {
+            coneLocal = new Conexion().getCone();
+            String sql = "UPDATE encargo SET estado = ? WHERE codigo = ?";
+            PreparedStatement ps = coneLocal.prepareStatement(sql);
+            ps.setString(1, nuevoEstado);
+            ps.setString(2, codigo);
+
+            if (ps.executeUpdate() > 0) {
+                actualizado = true;
+            }
+            ps.close();
+        } catch (Exception ex) {
+            System.err.println(ex.getMessage());
+        } finally {
+            if (coneLocal != null) {
+                coneLocal.close();
+            }
+        }
+        return actualizado;
+    }
 }
