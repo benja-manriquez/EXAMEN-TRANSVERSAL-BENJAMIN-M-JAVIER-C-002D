@@ -9,9 +9,9 @@ public class Cliente {
     }
 
     public Cliente(String rut, String nombreCompleto, String telefono) {
-        this.rut = rut;
-        this.nombreCompleto = nombreCompleto;
-        this.telefono = telefono;
+        setRut(rut) ;
+        setNombreCompleto(nombreCompleto) ;
+        setTelefono(telefono);
     }
 
     public String getRut() {
@@ -41,10 +41,15 @@ public class Cliente {
     }
 
     public void setTelefono(String telefono) {
-        if (telefono == null || telefono.trim().isEmpty()) {
-            throw new IllegalArgumentException("El teléfono del cliente es obligatorio.");
-        }
-        this.telefono = telefono.trim();
+            if (telefono==null||telefono.trim().isEmpty()) {
+                throw new IllegalArgumentException("El teléfono del cliente es obligatorio.");
+            } else if (!telefono.trim().startsWith("+56")) {
+                throw new IllegalArgumentException("El teléfono debe comenzar con +56 (ejemplo: +56912345678).");
+            } else if (telefono.trim().length()!=12) {
+                throw new IllegalArgumentException("El teléfono debe tener exactamente 12 caracteres (ejemplo: +56912345678).");
+            } else {
+                this.telefono = telefono.trim();
+            }
     }
 
     @Override

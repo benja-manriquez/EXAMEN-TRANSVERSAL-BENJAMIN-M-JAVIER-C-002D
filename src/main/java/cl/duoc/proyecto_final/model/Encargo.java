@@ -31,13 +31,10 @@ public abstract class Encargo implements Garantizable {
             throw new IllegalArgumentException("El código no puede estar vacío.");
         }
         String limpio = codigo.trim().toUpperCase();
-
         if (!limpio.startsWith("ENC-")) {
             throw new IllegalArgumentException("El código debe comenzar con ENC- (ejemplo: ENC-001).");
         }
-
         String numeros = limpio.substring(4); // lo que va después de "ENC-"
-
         try {
             int numero = Integer.parseInt(numeros);
             if (numero <= 0) {
@@ -46,7 +43,6 @@ public abstract class Encargo implements Garantizable {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("Después de ENC- solo puede haber números (ejemplo: ENC-001).");
         }
-
         this.codigo = limpio;
     }
 
