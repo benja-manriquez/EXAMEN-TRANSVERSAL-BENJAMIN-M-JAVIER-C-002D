@@ -306,11 +306,6 @@ public class EncargoController {
         alerta.show();
     }
 
-    public void limpiarBusqueda() throws SQLException {
-        textFieldBuscar.clear();
-        verTodos();
-    }
-
     public void verTodos() throws SQLException {
         cargarTabla();
         labelMensaje.setText("Mostrando todos los encargos.");

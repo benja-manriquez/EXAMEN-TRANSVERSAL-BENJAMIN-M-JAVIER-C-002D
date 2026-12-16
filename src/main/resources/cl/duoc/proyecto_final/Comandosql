@@ -16,11 +16,11 @@ CREATE TABLE Encargo (
  fecha_entrega_comprometida DATE NOT NULL,
  estado VARCHAR(40) NOT NULL,
  cliente_rut VARCHAR(15) NOT NULL,
- cantidad_puestos INT NULL,
+ cantidad_puestos INT(2) NULL,
  es_extensible BOOLEAN NULL,
- cantidad_repisas INT NULL,
+ cantidad_repisas INT(2) NULL,
  altura_cm DECIMAL(6, 2) NULL,
- cantidad_cajones INT NULL,
+ cantidad_cajones INT(2) NULL,
  tiene_pasacables BOOLEAN NULL,
  CONSTRAINT fk_encargo_cliente
  FOREIGN KEY (cliente_rut) REFERENCES Cliente(rut)

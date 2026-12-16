@@ -34,7 +34,7 @@ public abstract class Encargo implements Garantizable {
         if (!limpio.startsWith("ENC-")) {
             throw new IllegalArgumentException("El código debe comenzar con ENC- (ejemplo: ENC-001).");
         }
-        String numeros = limpio.substring(4); // lo que va después de "ENC-"
+        String numeros = limpio.substring(4);
         try {
             int numero = Integer.parseInt(numeros);
             if (numero <= 0) {

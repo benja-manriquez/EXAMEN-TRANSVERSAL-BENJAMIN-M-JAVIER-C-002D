@@ -13,10 +13,6 @@ import java.sql.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-import cl.duoc.proyecto_final.utils.Conexion;
-
-import javax.imageio.plugins.jpeg.JPEGImageReadParam;
-
 public class EncargoRepository {
     private Connection coneLocal;
 
@@ -291,9 +287,7 @@ public class EncargoRepository {
         } catch (Exception ex) {
             System.err.println(ex.getMessage());
         } finally {
-            if (coneLocal != null) {
-                coneLocal.close();
-            }
+            coneLocal.close();
         }
         return actualizado;
     }

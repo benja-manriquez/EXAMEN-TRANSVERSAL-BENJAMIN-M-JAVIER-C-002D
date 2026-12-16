@@ -89,7 +89,6 @@
             </font>
         </Label>
 
-        <!-- Panel Mesa -->
         <VBox fx:id="boxMesa" spacing="8.0">
             <children>
                 <HBox alignment="CENTER_LEFT" spacing="10.0">
@@ -102,7 +101,6 @@
             </children>
         </VBox>
 
-        <!-- Panel Estante -->
         <VBox fx:id="boxEstante" spacing="8.0">
             <children>
                 <HBox alignment="CENTER_LEFT" spacing="10.0">
@@ -120,7 +118,6 @@
             </children>
         </VBox>
 
-        <!-- Panel Escritorio -->
         <VBox fx:id="boxEscritorio" spacing="8.0">
             <children>
                 <HBox alignment="CENTER_LEFT" spacing="10.0">
