@@ -220,7 +220,26 @@ public class EncargoController {
             tableColumnEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
             tableColumnGarantia.setCellValueFactory(new PropertyValueFactory<>("mesesGarantia"));
             tableColumnPrecioTotal.setCellValueFactory(new PropertyValueFactory<>("precioTotal"));
-
+            tableColumnEstado.setCellFactory(col -> new TableCell<Encargo, String>() {
+                @Override
+                protected void updateItem(String estado, boolean empty) {
+                    super.updateItem(estado, empty);
+                    if (empty || estado == null) {
+                        setText(null);
+                        setStyle("");
+                    } else {
+                        setText(estado);
+                        setStyle("");
+                        if (estado.equals("En corte")) {
+                            setStyle("-fx-background-color: #ffe082; -fx-alignment: CENTER;");
+                        } else if (estado.equals("En armado")) {
+                            setStyle("-fx-background-color: #90caf9; -fx-alignment: CENTER;");
+                        } else if (estado.equals("Terminado")) {
+                            setStyle("-fx-background-color: #a5d6a7; -fx-alignment: CENTER;");
+                        }
+                    }
+                }
+            });
             ObservableList<Encargo> data = FXCollections.observableArrayList(new EncargoRepository().obtenerEncargos());
             TableViewEncargos.setItems(data);
         }catch (Exception ex){

@@ -43,3 +43,10 @@ VALUES
 ('ENC-004', 'Mesa', 'Lenga', 54000.00, '2027-01-10', 'En corte', '12.754.831-2', 4, FALSE, NULL, NULL, NULL, NULL),
 ('ENC-005', 'Estante', 'Pino', 38900.00, '2027-01-14', 'En armado', '19.341.728-9', NULL, NULL, 4, 150.50, NULL, NULL),
 ('ENC-006', 'Escritorio', 'Roble', 112000.00, '2027-01-20', 'Terminado', '16.482.910-4', NULL, NULL, NULL, NULL, 2, FALSE);
+
+
+CREACION DE USUARIO
+
+CREATE USER IF NOT EXISTS 'carpintero'@'localhost' IDENTIFIED BY 'Megustalamadera132';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX ON PAJAROS_LOCOS.* TO 'carpintero'@'localhost';
+FLUSH PRIVILEGES;

@@ -45,8 +45,6 @@ public class Cliente {
                 throw new IllegalArgumentException("El teléfono del cliente es obligatorio.");
             } else if (!telefono.trim().startsWith("+56")) {
                 throw new IllegalArgumentException("El teléfono debe comenzar con +56 (ejemplo: +56912345678).");
-            } else if (telefono.trim().length()!=12) {
-                throw new IllegalArgumentException("El teléfono debe tener exactamente 12 caracteres (ejemplo: +56912345678).");
             } else {
                 this.telefono = telefono.trim();
             }

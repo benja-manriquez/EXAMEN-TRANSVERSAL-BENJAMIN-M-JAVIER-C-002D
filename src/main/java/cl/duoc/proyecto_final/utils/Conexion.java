@@ -9,8 +9,8 @@ public class Conexion {
     public Conexion() {
         try {
             String url = "jdbc:mysql://localhost:3306/pajaros_locos";
-            String user = "root";
-            String pass = "";
+            String user = "carpintero";
+            String pass = "Megustalamadera132";
             cone = DriverManager.getConnection(url,user,pass);
         }catch (Exception ex){
             System.err.println( ex.getMessage() );
